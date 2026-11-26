@@ -1,127 +1,344 @@
 {
-    "name" : "Ysidro Fernández",
-    "logo_name" : "Ysidro Fernández",
-    "title" : "Welcome to my portafolio",
-    "description" : "Hello, I'm Ysidro Fernández graduate from the computer engineer at University UCLA Venezuela. I'm Full-Stack Developer with 3+ years of experience with Angular, Ionic, Vuejs, 2+ Laravel Framework, and 1+ experience with React, React Native, Nodejs.",
-    "about_me" : "About Me",
-    "about" : "About",
-    "skills" : "Skills",
-    "projects" : "Projects",
-    "contact" : "Contact",
-    "study" : "Education",
-    "education": [
-      {
-        "name": "University Centroccidental Lisandro Alvarado UCLA",
-        "place": "Lara,Venezuela",
-        "date": "May, 2019",
-        "degree": "Computer Engineer",
-        "gpa": "3.1/4.0",
-        "description":"",
-        "skills": [
-          "Object-Oriented Programming (OOP)",
-          "Mobile development",
-          "Back-end development",
-          "Front-end development"
-        ]
-      }
-    ],
-    "works" :"Experience",
-    "experiences": [
-      {
-        "name": "CIDE,SA",
-        "place": "Barquisimeto, Venezuela",
-        "date": "June, 2017 - January, 2018",
-        "position": "Web developer",
-        "description":
-          "",
-        "skills": ["Git","Trello", "Vue.js", "Bootstrap", "Docker", "JavaSript", "TypeSript"]
-      },
-      {
-        "name": "Freelancer Developer",
-        "place": "Barquisimeto, Venezuela",
-        "date": "June 2018 - August 2020",
-        "position": "Full-Stack Developer",
-        "description":
-          "",
-        "skills": ["Git", "Javascript", "Typescript", "Angular.js","RJSX", "Vue.js", "Vuetify" ,"React-Redux", "Bootstrap", "Electron", "Ionic Framework", "Laravel", "MySql"]
-      },
-      {
-        "name": "NAJO Consultores",
-        "place": "Barquisimeto, Venezuela",
-        "date": "June, 2018 - July, 2019",
-        "position": "Front-end Developer",
-        "description": "",
-        "skills": ["React.js", "Redux", "React-Router", "Material UI", "Electron", "React Native", "OnsenUI", "Vue.js", "Vuetify", "Vue-Router", "Vuex"]
-      },
-      {
-        "name": "ARKITECK",
-        "place": "Barquisimeto, Venezuela",
-        "date": "May 2019 - November 2019",
-        "position": "Front-end Developer",
-        "description": "",
-        "skills": ["React.js", "Redux", "React-Router", "Vue.js","Material UI","Vuetify", "Vuex","Jest Framework"]
-      },
-      {
-        "name": "Raxione",
-        "place": "Cuernavaca Mor, México",
-        "date": "February 2020 - November 2020",
-        "position": "Front-end Developer",
-        "description": "",
-        "skills": ["Ionic Framework", "Flutter", "Laravel", "Bootstrap", "Vue.js", "MySql", "PostgreSQL", "Git"]
-      },
-      {
-        "name": "MAXIA",
-        "place": "Panamá, Panamá",
-        "date": "Febrero 2020 - Noviembre 2020",
-        "position": "Full-Stack Developer",
-        "description": "",
-        "skills": ["HTML5", "Javascript", "JQuery", "Bootstrap", "PHP7", "MySql"]
-      },
-      {
-        "name": "789.mx",
-        "place": "México, México",
-        "date": "December 2020 - Present",
-        "position": "Full-Stack Developer",
-        "description": "",
-        "skills": ["HTML5", "Javascript", "JQuery", "Bootstrap","Ionic Framework", "Vue.js", "PHP7", "Laravel", "Mysql"]
-      },
-      {
-        "name": "HLS Group",
-        "place": "Naucalpan de Juárez, México",
-        "date": "September 2021 - Present",
-        "position": "Full-Stack Developer",
-        "description": "",
-        "skills": ["HTML5", "Javascript", "Bootstrap","Ionic Framework", "Vue.js","Vuetify","Angular.js", "Angular Material" ,"RJSX", "TailwindCSS"]
-      }
-    ],
-    "skills_array": [
-      {
-        "title": "UX/UI Design",
-        "info": ["Figma"],
-        "icon": "fa fa-pencil-square-o"
-      },
-      {
-        "title": "Language",
-        "info": [
-          "C++","Javascript","TypeScript","PHP"],
-        "icon": "fa fa-code"
-      },
-      {
-        "title": "Front-end",
-        "info": ["Javascript","Angular.js","Vue.js", "React.js","HTML5","PHP", "JQuery","Bootstrap","Angular Material","Material UI","Vuetify","TailwindCSS","Ionic"],
-        "icon": "fas fa-laptop-code"
-      },
-      {
-        "title": "Backend-end",
-        "info": [
-          "Laravel","Node.js","PHP"],
-        "icon": "fa fa-cubes"
-      },
-      {
-        "title": "Database",
-        "info": ["MySql", "PostgreSQL", "OracleDB", "SQL Server", "MongoDB"],
-        "icon": "fas fa-database"
-      }
-    ]
-    
+  "name": "Ysidro Fernández",
+  "logo_name": "Ysidro Fernández",
+  "title": "Welcome to my portafolio",
+  "description": "Full Stack Developer with 6+ years specializing in Angular, Laravel, and Node.js. I have led the development of 6+ ERP products with 200+ clients, optimizing APIs for 2k requests/min and reducing deploy times from hours to <15 min. I am looking for a role where I can combine frontend architecture, scalable backend, and a testing culture.",
+  "about_me": "About Me",
+  "about": "About",
+  "skills": "Skills",
+  "projects": "Projects",
+  "contact": "Contact",
+  "study": "Education",
+  "education": [
+    {
+      "name": "Universidad Centroccidental Lisandro Alvarado UCLA",
+      "place": "Lara,Venezuela",
+      "date": "May, 2019",
+      "degree": "Computer Engineer",
+      "gpa": "3.1/4.0",
+      "description": "",
+      "skills": [
+        "Object-Oriented Programming (OOP)",
+        "Mobile development",
+        "Back-end development",
+        "Front-end development"
+      ]
+    }
+  ],
+  "works": "Experience",
+  "experiences": [
+    {
+      "name": "CreaDev.cl",
+      "place": "Remoto, Chile",
+      "date": "October, 2024 - Present",
+      "position": "FullStack Developer",
+      "description": "Technical leadership and Full Stack development of ERP solutions, mobile applications, and agricultural logistics management tools (BaikaGo, ControlGateApp, Logisticapp, Agrolabores, SalesApp, Huertos ERP)",
+      "skills": [
+        "Git",
+        "Trello",
+        "Angular.js",
+        "Vue.js",
+        "Bootstrap",
+        "Ionic Framework",
+        "Docker",
+        "JavaSript",
+        "TypeSript",
+        "Node.js",
+        "Laravel",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "Testing",
+        "Jest Framework",
+        "Cypress",
+        "MySQL",
+        "PostgreSQL",
+        "System Design",
+        "RESTful APIs",
+        "GraphQL",
+        "Microservices",
+        "Serverless"
+      ]
+    },
+    {
+      "name": "HLS Group",
+      "place": "Remoto, Mexico",
+      "date": "September 2023 - April 2024",
+      "position": "Front-end Developer",
+      "description": "Mid-Senior Frontend Developer (Angular 18+, Vue.js) experienced in zero-downtime migrations, bundle optimization, AWS cloud architecture, and CI/CD. Skilled in RxJS, Vuex, JWT Interceptors, and CanActivate.",
+      "skills": [
+        "Git",
+        "Javascript",
+        "Typescript",
+        "Angular.js",
+        "RJSX",
+        "Vue.js",
+        "Vuetify",
+        "React-Redux",
+        "Bootstrap",
+        "Electron",
+        "Ionic Framework",
+        "Laravel",
+        "MySql"
+      ]
+    },
+    {
+      "name": "789.MX",
+      "place": "Remoto, Mexico",
+      "date": "August, 2021 - July, 2023",
+      "position": "Front-end Developer",
+      "description": "Full Stack Developer with expertise in building cross-platform mobile apps using Ionic, Capacitor, and Angular, alongside robust backends with Laravel and Node.js. Proven track record of optimizing performance, integrating secure payment gateways like Stripe, and leveraging AWS serverless architecture to reduce infrastructure costs.",
+      "skills": [
+        "React.js",
+        "Redux",
+        "React-Router",
+        "Material UI",
+        "Electron",
+        "React Native",
+        "OnsenUI",
+        "Vue.js",
+        "Vuetify",
+        "Vue-Router",
+        "Vuex"
+      ]
+    },
+    {
+      "name": "MAXIA",
+      "place": "Remoto, Panamá",
+      "date": "February, 2020 - June, 2021",
+      "position": "Full Stack Developer",
+      "description": "Software Developer specializing in scalable web and mobile solutions. I build systems that handle thousands of transactions—from medical scheduling platforms to e-commerce applications—using JavaScript, PHP, Flutter, Laravel, and Docker. Focused on clean delivery and cross-team collaboration.",
+      "skills": [
+        "React.js",
+        "Redux",
+        "React-Router",
+        "Material UI",
+        "Electron",
+        "React Native",
+        "OnsenUI",
+        "Vue.js",
+        "Vuetify",
+        "Vue-Router",
+        "Vuex"
+      ]
+    },
+    {
+      "name": "ARKITECK",
+      "place": "Barquisimeto, Venezuela",
+      "date": "November, 2018 - January, 2020",
+      "position": "Front-end Developer",
+      "description": "Software Developer with experience building tracking, fintech, and real estate platforms. I developed IOTEKANET (React.js, Redux, Material UI, Jest, Docker), improving tracking accuracy by 30%; CryptoPos, a contactless crypto payment platform (React.js, Electron, React Native) handling 2k+ transactions/month; and IGNUS, a real estate solution (Angular 6, Bootstrap, Electron) that streamlined sales and rental cycles.",
+      "skills": [
+        "React.js",
+        "Redux",
+        "React-Router",
+        "Material UI",
+        "Electron",
+        "React Native",
+        "OnsenUI",
+        "Vue.js",
+        "Vuetify",
+        "Vue-Router",
+        "Vuex"
+      ]
+    }
+  ],
+  "skills_array": [
+    {
+      "title": "UX/UI Design",
+      "info": [
+        "Figma"
+      ],
+      "icon": "fas fa-laptop-code"
+    },
+    {
+      "title": "Lenguajes",
+      "info": [
+        "C++",
+        "Javascript",
+        "TypeScript",
+        "PHP",
+        "C#"
+      ],
+      "icon": "fa fa-code"
+    },
+    {
+      "title": "Front-end",
+      "info": [
+        "Javascript",
+        "TypeScript",
+        "Vue.js",
+        "Vuex",
+        "Vuetify",
+        "React",
+        "React Native",
+        "Redux",
+        "Angular",
+        "Ionic Framework",
+        "Flutter",
+        "Laravel Framework",
+        "Symfony",
+        "Filament PHP",
+        "CodeIgniter"
+      ],
+      "icon": "fas fa-laptop-code"
+    },
+    {
+      "title": "Backend-end and Cloud",
+      "info": [
+        "Laravel Framework",
+        "Node.js",
+        "PHP",
+        "CI/CD",
+        "Docker",
+        "AWS",
+        "Microsoft Azure"
+      ],
+      "icon": "fa fa-cubes"
+    },
+    {
+      "title": "Database",
+      "info": [
+        "MySql",
+        "PostgreSQL",
+        "MongoDB",
+        "GraphQL"
+      ],
+      "icon": "fas fa-database"
+    },
+    {
+      "title": "Testing",
+      "info": [
+        "Jest",
+        "Cypress",
+        "Jenkins"
+      ],
+      "icon": "fa fa-code-branch"
+    }
+  ],
+  "portfolio": [
+    {
+      "name": "Despachos",
+      "pictures": [
+        {
+          "img": "./src/assets/portfolio/baika/1.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/baika/2.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/baika/3.jpeg"
+        }
+      ],
+      "technologies": [
+        "react",
+        "scss",
+        "local storage"
+      ],
+      "category": "Web App",
+      "date": "Aug, 2021 - 20 days",
+      "github": "https://github.com/mahy209/notes-react-app.git",
+      "visit": "https://github.com/mahy209/notes-react-app.git",
+      "description": "Aplicación para registrar la productividad del personal interno y externo para medir rendimiento por labor, traslado y centro de costo"
+    },
+    {
+      "name": "Agrolabores V2",
+      "pictures": [
+        {
+          "img": "./src/assets/portfolio/agrolabores/1.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/agrolabores/2.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/agrolabores/3.jpeg"
+        }
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaSript",
+        "JQuery",
+        "PHP",
+        "MySQL"
+      ],
+      "category": "Web App",
+      "date": "Apr, 2021 - May, 2021",
+      "github": "https://github.com/mahy209/online-examination.git",
+      "visit": "https://github.com/mahy209/online-examination.git",
+      "description": "Aplicación para registrar mano de obra del personal interno y externo para medir rendimiento por labor y centro de costo."
+    },
+    {
+      "name": "Íntima Hogar",
+      "pictures": [
+        {
+          "img": "./src/assets/portfolio/IntimaApp/1.png"
+        },
+        {
+          "img": "./src/assets/portfolio/IntimaApp/2.png"
+        },
+        {
+          "img": "./src/assets/portfolio/IntimaApp/3.png"
+        }
+      ],
+      "technologies": [
+        "react",
+        "css",
+        "TMDB"
+      ],
+      "category": "Web App",
+      "date": "Aug, 2021 - 10 days",
+      "github": "https://github.com/mahy209/MyFlix-react-app.git",
+      "visit": "https://github.com/mahy209/MyFlix-react-app.git",
+      "description": "Descubre todas las herramientas de Club Íntima Hogar al alcance de tu mano, desde tu historial de compras hasta tus puntos, mariposas, productos y mucho más."
+    },
+    {
+      "name": "Sofía",
+      "pictures": [
+        {
+          "img": "./src/assets/portfolio/sofia/1.jpeg"
+        }
+      ],
+      "technologies": [
+        "react",
+        "css",
+        "TMDB"
+      ],
+      "category": "Web App",
+      "date": "Aug, 2021 - 10 days",
+      "github": "https://github.com/mahy209/MyFlix-react-app.git",
+      "visit": "https://agentesofia.com/#/",
+      "description": "Asistente Inteligente (IA) para que cualquier negocio que atiende por WhatsApp pueda responder a sus clientes a tiempo, sin tener que estar pendiente del teléfono todo el día"
+    },
+    {
+      "name": "Automundo",
+      "pictures": [
+        {
+          "img": "./src/assets/portfolio/automundo/1.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/automundo/2.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/automundo/3.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/automundo/4.jpeg"
+        },
+        {
+          "img": "./src/assets/portfolio/automundo/5.jpeg"
+        }
+      ],
+      "technologies": [
+        "react",
+        "css",
+        "TMDB"
+      ],
+      "category": "Web App",
+      "date": "Aug, 2021 - 10 days",
+      "github": "https://github.com/mahy209/MyFlix-react-app.git",
+      "visit": "https://agentesofia.com/#/",
+      "description": "Sistema para la gestión de procesos de compra-venta de vehículos usados, permite agendar citas con los diferentes clientes, mostrar productos, ofrecer promiciones, etc."
+    }
+  ]
 }

@@ -1,105 +1,47 @@
 <template>
-  <div>
-    <div
-      id="snackbar"
-      :class="{ show: showSnackbar }"
-      :style="{ 'background-color': snackbarColor }"
-    >
-      {{ snackbarMessage }}
-    </div>
+  <div
+    class="snackbar"
+    :class="{ 'is-visible': show }"
+    :style="{ backgroundColor: color }"
+    role="status"
+  >
+    <span class="snackbar__content">{{ message }}</span>
   </div>
 </template>
 
-<script>
-export default {
-  name: "Snackbar",
-  props: {
-    showSnackbar: {
-      type: Boolean,
-    },
-    snackbarMessage: {
-      type: String,
-    },
-    snackbarColor: {
-      type: String,
-    },
-  },
-  watch: {
-    showSnackbar(nv) {
-      if (nv) {
-        setTimeout(() => {
-          this.$emit("close", false);
-        }, 1900);
-      }
-    },
-  },
-};
+<script setup lang="ts">
+const props = defineProps<{ show: boolean; message: string; color: string }>()
+const emit = defineEmits<{ close: [] }>()
+
+defineExpose({ close: () => emit('close') })
 </script>
 
 <style scoped>
-#snackbar {
-  visibility: hidden;
-  min-width: 250px;
-  margin-left: -125px;
-  color: #fff;
-  text-align: center;
-  border-radius: 7px;
-  padding: 16px;
+.snackbar {
   position: fixed;
-  z-index: 1;
+  top: 1.25rem;
   left: 50%;
-  float: right;
-  top: 100px;
-  font-size: 17px;
+  z-index: 1080;
+  min-width: min(90vw, 320px);
+  max-width: 420px;
+  padding: 0.75rem 1.25rem;
+  margin: 0 auto;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateX(-50%) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: default;
 }
 
-#snackbar.show {
+.snackbar.is-visible {
+  opacity: 1;
   visibility: visible;
-  -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
-  animation: fadein 0.5s, fadeout 0.5s 2.5s;
-}
-
-@-webkit-keyframes fadein {
-  from {
-    top: 0;
-    opacity: 0;
-  }
-  to {
-    top: 100px;
-    opacity: 1;
-  }
-}
-
-@keyframes fadein {
-  from {
-    top: 0;
-    opacity: 0;
-  }
-  to {
-    top: 100px;
-    opacity: 1;
-  }
-}
-
-@-webkit-keyframes fadeout {
-  from {
-    top: 100px;
-    opacity: 1;
-  }
-  to {
-    top: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes fadeout {
-  from {
-    top: 30px;
-    opacity: 1;
-  }
-  to {
-    top: 0;
-    opacity: 0;
-  }
+  transform: translateX(-50%) scale(1);
 }
 </style>

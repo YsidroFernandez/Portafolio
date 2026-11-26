@@ -1,80 +1,34 @@
 <template>
-  <div
-    class="py-4 p-st"
-    :class="{
-      'bg-light': !nightMode,
-      'bg-dark2': nightMode,
-      'text-light': nightMode,
-    }"
+  <section
+    id="about"
+    class="section about"
+    aria-label="About me"
   >
     <div class="container">
-      <div
-        class="text-center"
-        data-aos="fade"
-        data-aos-once="true"
-        data-aos-duration="1000"
-      >
-        <span
-          class="title text-center"
-          :class="{ pgray: !nightMode, 'text-light': nightMode }"
-          > {{ $t('about_me') }} .</span
-        >
-      </div>
-      <hr
-        width="50%"
-        :class="{ pgray: !nightMode, 'bg-secondary': nightMode }"
-      />
+      <h2 class="title">
+        {{ t('about_me') }}
+      </h2>
+      <hr class="title-rule">
       <div class="row">
-        <div class="col-xl-6 col-bg-6 col-md-6 col-sm-12">
-          <Timeline :data="education" :nightMode="nightMode" />
+        <div class="col-xl-6 col-12">
+          <Timeline :data="education" />
         </div>
-        <div class="col-xl-6 col-bg-6 col-md-6 col-sm-12">
-          <Timeline :data="experience" :nightMode="nightMode" />
+        <div class="col-xl-6 col-12">
+          <Timeline :data="experience" />
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
-<script>
-import Timeline from "./helpers/Timeline";
-import info from "../../info";
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import info from '../info'
+import Timeline from './helpers/Timeline.vue'
+import type { TimelineData } from '../types/info'
 
-export default {
-  name: "About",
-  components: {
-    Timeline,
-  },
-  props: {
-    nightMode: {
-      type: Boolean,
-    },
-  },
-  data() {
-     this.$i18n.locale = this.$cookie.get("lang");
-    return {
-      education: {
-        title: 'study',
-        data:  info.education,
-      },
-      experience: {
-        title: "works",
-        data: info.experience,
-      },
-    };
-  },
-  watch: {
-    education (val) {
-      console.log(val);
-      this.$i18n.locale = val
-    }
-  }
-};
+const { t } = useI18n()
+
+const education: TimelineData = { title: 'study', data: info.education }
+const experience: TimelineData = { title: 'works', data: info.experiences }
 </script>
-
-<style scoped>
-.title {
-  font-size: 30px;
-  font-weight: 500;
-}
-</style>

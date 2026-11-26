@@ -1,164 +1,55 @@
 <template>
-  <div
-    :class="{ 'bg-white': !nightMode, 'bg-dark': nightMode }"
-    class="pt-5 p-st"
-  >
-    <div
-      class="container"
-      data-aos="fade"
-      data-aos-once="true"
-      data-aos-duration="1000"
-    >
+  <section class="section home">
+    <div class="container home__container">
       <div class="row align-items-center">
-        <div class="col-xl-6 col-bg-6 col-md-6 col-sm-12 text-center">
-          <img :src="picture" />
-        </div>
-        <div class="col-xl-6 col-bg-6 col-md-6 col-sm-12 pt-5">
-          <span
-            class="home-title"
-            :class="{ pgray: !nightMode, 'text-light': nightMode }"
-            >{{ $t('title') }} </span
+        <div class="col-xl-6 col-md-6 col-12 text-center">
+          <img
+            :src="picture"
+            class="home__img"
+            alt="Ysidro Fernández"
           >
-          <div>
-            <p>{{ $t('description') }} </p>
-          </div>
-          <div class="text-center pb-4">
+        </div>
+        <div class="col-xl-6 col-md-6 col-12 pt-5">
+          <h1 class="home__title">
+            {{ t('name') }}
+          </h1>
+          <p class="home__desc">
+            {{ t('description') }}
+          </p>
+          <div class="home__links">
             <button
-              class="btn btn-outline-secondary mx-2 "
-              @click="open('linkedin')"
-              v-tooltip.bottom="'LinkedIn'"
+              v-for="link of linkList"
+              :key="link.key"
+              type="button"
+              class="link-btn"
+              :title="link.label"
+              :aria-label="link.label"
+              @click="open(link.key)"
             >
-              <i class="fab fa-linkedin"></i>
-            </button>
-            <button
-              class="btn btn-outline-secondary mx-2"
-              @click="open('github')"
-              v-tooltip.bottom="'GitHub'"
-            >
-              <i class="fab fa-github"></i>
-            </button>
-            <!-- <button
-              class="btn btn-outline-secondary mx-2"
-              @click="open('behance')"
-              v-tooltip.bottom="'behance'"
-            >
-              <i class="fab fa-behance"></i>
-            </button> -->
-            <button
-              class="btn btn-outline-secondary mx-2"
-              @click="open('resume')"
-              v-tooltip.bottom="'Resume'"
-            >
-              <i class="fa fa-file"></i>
+              <i :class="link.icon" />
             </button>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
-<script>
-import info from "../../info";
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import info from '../info'
 
-import Wave from "./helpers/Wave";
+const { t } = useI18n()
 
-export default {
-  name: "Home",
-  components: {
-    Wave,
-  },
-  props: {
-    nightMode: {
-      type: Boolean,
-    },
-  },
-  data() {
-    return {
-      picture: info.flat_picture,
-      name: info.name,
-      linkedin: info.links.linkedin,
-      github: info.links.github,
-      behance: info.links.behance,
-      resume: info.links.resume
-    };
-  },
-  methods: {
-    open(link) {
-      switch (link) {
-        case "linkedin":
-          window.open(this.linkedin, "_blank");
-          break;
-        case "github":
-          window.open(this.github, "_blank");
-          break;
-        case "behance":
-          window.open(this.behance, "_blank");
-          break;
-        case "resume":
-          window.open(this.resume, "_blank");
-          break;
-      }
-    },
-  },
-};
+const picture = info.flat_picture
+
+const linkList = [
+  { key: 'linkedin', icon: 'fab fa-linkedin', label: 'LinkedIn' },
+  { key: 'github', icon: 'fab fa-github', label: 'GitHub' },
+  { key: 'resume', icon: 'fa fa-file', label: 'Resume' },
+] as const
+
+function open(key: (typeof linkList)[number]['key']) {
+  window.open(info.links[key], '_blank')
+}
 </script>
-
-<style scoped>
-.home-title {
-  font-size: 32px;
-  font-weight: 500;
-}
-
-img {
-  max-width: 300px;
-  max-height: 300px;
-  margin-top: 80px;
-  transform: rotateY(180deg);
-  border-radius : 50%;
-}
-
-@media only screen and (max-width: 580px) {
-  img {
-    object-fit: cover;
-    border-radius: 50%;
-    height: 200px;
-    width: 200px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    border: 2px solid rgb(205, 205, 205);
-  }
-}
-
-.fa {
-  font-size: 15px;
-}
-
-.btn {
-  border-color: #759CC9;
-  color: #759CC9;
-}
-
-.btn:hover {
-  background-color: #759CC9;
-  border-color: #759CC9;
-  color: white;
-}
-
-.btn:focus {
-  background-color: #759CC9;
-  border-color: #759CC9;
-  color: white;
-}
-
-.btn:focus {
-  outline: none !important;
-}
-
-p {
-  text-align: justify;
-  font-weight: 400;
-}
-
-/* LEAVES */
-</style>

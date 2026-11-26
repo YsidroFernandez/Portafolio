@@ -1,255 +1,176 @@
 <template>
-  <div
-    class="py-4 p-st"
-    :class="{
-      'bg-light': !nightMode,
-      'bg-dark2': nightMode,
-      'text-light': nightMode,
-    }"
+  <section
+    id="contact"
+    class="section contact"
   >
     <div class="container">
-      <div
-        class="text-center"
-        data-aos="fade"
-        data-aos-once="true"
-        data-aos-duration="1000"
+      <h2 class="title">
+        Contact
+      </h2>
+      <hr class="title-rule">
+      <form
+        class="contact-form"
+        novalidate
+        @submit.prevent="submit"
       >
-        <span
-          class="title text-center"
-          :class="{ pgray: !nightMode, 'text-light': nightMode }"
-          >Contact.</span
-        >
-      </div>
-      <hr
-        width="50%"
-        :class="{ pgray: !nightMode, 'bg-secondary': nightMode }"
-      />
-      <br />
-      <div class="text-center">
-        <div
-          class="mb-3"
-          data-aos="fade-up"
-          data-aos-once="true"
-          data-aos-duration="1000"
-        >
+        <div class="contact-field">
+          <label
+            class="contact-label"
+            for="contact-name"
+          >Name</label>
           <input
+            id="contact-name"
+            v-model="form.name"
             type="text"
-            name="user_name"
-            v-model="name"
-            placeholder="name"
-            class="pinput"
-            :class="{
-              pgray: !nightMode,
-              'pgray-dark': nightMode,
-              'text-light': nightMode,
-            }"
-            style="transition-delay: 0.2s"
-          />
+            maxlength="100"
+            placeholder="Your name"
+            required
+            :class="{ 'contact-input--invalid': !!errors.name }"
+            @input="clearError('name')"
+          >
+          <span
+            v-if="errors.name"
+            class="contact-error"
+            role="alert"
+          >{{ errors.name }}</span>
         </div>
 
-        <div
-          class="my-3"
-          data-aos="fade-up"
-          data-aos-once="true"
-          data-aos-duration="1000"
-        >
+        <div class="contact-field">
+          <label
+            class="contact-label"
+            for="contact-email"
+          >Email</label>
           <input
+            id="contact-email"
+            v-model="form.email"
             type="email"
-            name="user_email"
-            v-model="email"
-            placeholder="email"
-            class="pinput"
-            :class="{
-              pgray: !nightMode,
-              'pgray-dark': nightMode,
-              'text-light': nightMode,
-            }"
-            style="transition-delay: 0.4s"
-          />
+            placeholder="your.email@example.com"
+            required
+            :class="{ 'contact-input--invalid': !!errors.email }"
+            @input="clearError('email')"
+          >
+          <span
+            v-if="errors.email"
+            class="contact-error"
+            role="alert"
+          >{{ errors.email }}</span>
         </div>
 
-        <div
-          class="my-3"
-          data-aos="fade-up"
-          data-aos-once="true"
-          data-aos-duration="1000"
-        >
+        <div class="contact-field">
+          <label
+            class="contact-label"
+            for="contact-message"
+          >Message</label>
           <textarea
-            name="message"
-            v-model="text"
-            placeholder="message"
-            class="pinput"
-            rows="4"
-            :class="{
-              pgray: !nightMode,
-              'pgray-dark': nightMode,
-              'text-light': nightMode,
-            }"
-            style="transition-delay: 0.6s"
-          ></textarea>
+            id="contact-message"
+            v-model="form.message"
+            rows="5"
+            maxlength="2000"
+            placeholder="Tell me about your project..."
+            required
+            :class="{ 'contact-input--invalid': !!errors.message }"
+            @input="clearError('message')"
+          />
+          <span
+            v-if="errors.message"
+            class="contact-error"
+            role="alert"
+          >{{ errors.message }}</span>
         </div>
 
         <button
-          @click.prevent="sendEmail"
-          class="mt-1 btn mb-3"
-          data-aos="fade"
-          data-aos-once="true"
-          data-aos-duration="1000"
-          data-aos-offset="50"
+          type="submit"
+          class="contact-submit"
+          :disabled="submitting"
         >
-          Send
+          {{ submitting ? 'Sending…' : 'Send message' }}
         </button>
-      </div>
-
-      <Snackbar
-        :showSnackbar="showSnackbar"
-        @close="closeSnackbar"
-        :snackbarMessage="snackbarMessage"
-        :snackbarColor="snackbarColor"
-      />
+      </form>
     </div>
-  </div>
+
+    <Snackbar
+      :show="snackbar.show"
+      :message="snackbar.message"
+      :color="snackbar.color"
+      @close="hideSnackbar"
+    />
+  </section>
 </template>
 
-<script>
-import config from "../../config";
-import emailjs from "emailjs-com";
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { isEmail, isLength } from 'validator'
+import { sendContactMessage } from '../services/contact'
+import Snackbar from './helpers/Snackbar.vue'
 
-import Snackbar from "./helpers/Snackbar";
+interface ContactForm {
+  name: string
+  email: string
+  message: string
+}
 
-export default {
-  name: "Contact",
-  components: {
-    Snackbar,
-  },
-  props: {
-    nightMode: {
-      type: Boolean,
-    },
-  },
-  data() {
-    return {
-      email: "",
-      name: "",
-      text: "",
-      showSnackbar: false,
-      snackbarMessage: "",
-      snackbarColor: "",
-    };
-  },
-  methods: {
-    closeSnackbar(val) {
-      if (!val) {
-        setTimeout(() => {
-          this.showSnackbar = val;
-        }, 1000);
-      }
-    },
-    sendEmail() {
-      if (!this.email || !this.name || !this.text) {
-        this.showSnackbar = true;
-        this.snackbarMessage = "Please all the fields";
-        this.snackbarColor = "#64808E";
-      } else {
-        var obj = {
-          user_email: this.email,
-          from_name: this.name,
-          message_html: this.text,
-          to_name: "Mahy Mohab",
-        };
+interface ContactErrors {
+  name: string
+  email: string
+  message: string
+}
 
-        emailjs
-          .send(
-            config.emailjs.serviceID,
-            config.emailjs.templateID,
-            obj,
-            config.emailjs.userID
-          )
-          .then(
-            (result) => {
-              this.showSnackbar = true;
-              this.snackbarMessage = "Thanks! Message recieved.";
-              this.snackbarColor = "#1aa260";
+const form = reactive<ContactForm>({ name: '', email: '', message: '' })
+const errors = reactive<ContactErrors>({ name: '', email: '', message: '' })
+const submitting = ref(false)
+const snackbar = reactive({ show: false, message: '', color: '' })
 
-              this.email = "";
-              this.text = "";
-              this.name = "";
-            },
-            (error) => {
-              this.showSnackbar = true;
-              this.snackbarMessage = "Oops! Something went wrong.";
-              this.snackbarColor = "#64808E";
-            }
-          );
-      }
-    },
-  },
-};
+type Field = keyof ContactForm
+
+function clearError(field: Field) {
+  errors[field] = ''
+}
+
+function validate(): boolean {
+  errors.name = isLength(form.name.trim(), { min: 2, max: 100 })
+    ? ''
+    : 'Please enter a valid name (2-100 characters).'
+  errors.email = isEmail(form.email.trim())
+    ? ''
+    : 'Please enter a valid email address.'
+  errors.message = isLength(form.message.trim(), { min: 10, max: 2000 })
+    ? ''
+    : 'Please write a message of at least 10 characters.'
+  return !errors.name && !errors.email && !errors.message
+}
+
+async function submit(event: Event) {
+  event.preventDefault()
+  if (!validate()) {
+    const first: Field = errors.name ? 'name' : errors.email ? 'email' : 'message'
+    document.getElementById(`contact-${first}`)?.focus()
+    return
+  }
+
+  submitting.value = true
+  try {
+    await sendContactMessage(form)
+    form.name = ''
+    form.email = ''
+    form.message = ''
+    showSnackbar('Thanks! Your message was received.', '#2e8b57')
+  } catch {
+    showSnackbar('Something went wrong. Please try again.', '#a54b4b')
+  } finally {
+    submitting.value = false
+  }
+}
+
+function showSnackbar(message: string, color: string) {
+  snackbar.message = message
+  snackbar.color = color
+  snackbar.show = true
+  setTimeout(() => {
+    snackbar.show = false
+  }, 3500)
+}
+
+function hideSnackbar() {
+  snackbar.show = false
+}
 </script>
-
-<style scoped>
-.title {
-  font-size: 30px;
-  font-weight: 500;
-}
-.title1 {
-  font-size: 24px;
-  font-weight: 400;
-}
-
-.title2 {
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.title3 {
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.pinput {
-  font-size: 18px;
-  outline: none;
-  border: none;
-  border-radius: 7px;
-  padding: 10px;
-  width: 50%;
-  transition: all 1s;
-  background-color: #b3b3cc;
-}
-
-.btn {
-  border-color: #759CC9;
-  color: #759CC9;
-  width: 50%;
-}
-
-.btn:hover {
-  background-color: #759CC9;
-  border-color: #759CC9;
-  color: white;
-}
-
-.btn:focus {
-  background-color: #759CC9;
-  border-color: #759CC9;
-  color: white;
-}
-
-.pgray-dark {
-  background-color: #3c4148 !important;
-}
-
-@media screen and (max-width: 1000px) {
-  .pinput {
-    width: 90%;
-  }
-  .pinput {
-    width: 90%;
-  }
-
-  .btn {
-    width: 90%;
-  }
-}
-</style>

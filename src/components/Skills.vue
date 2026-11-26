@@ -1,98 +1,52 @@
 <template>
-  <div :class="{ 'bg-white': !nightMode, 'bg-dark': nightMode }" class="p-st">
-    <div class="container py-4">
-      <div
-        class="text-center"
-        data-aos="fade"
-        data-aos-once="true"
-        data-aos-duration="1000"
-      >
-        <span
-          class="title text-center"
-          :class="{ pgray: !nightMode, 'text-light': nightMode }"
-          > {{$t("skills")}} .</span
-        >
-      </div>
-      <hr
-        width="50%"
-        :class="{ pgray: !nightMode, 'bg-secondary': nightMode }"
-      />
-      <br />
-      <div class="row">
+  <section
+    id="skills"
+    class="section skills"
+  >
+    <div class="container">
+      <h2 class="title">
+        {{ i18n.t('skills') }}
+      </h2>
+      <hr class="title-rule">
+      <div class="skills-grid">
         <div
-          class="col-xl-4 col-bg-4 col-md-4 col-sm-12 text-center pb-5 px-4"
-          v-for="(skill, idx) in $t(skills)"
-          :key="skill.title"
-          data-aos="fade-up"
-          data-aos-offset="10"
-          data-aos-delay="30"
-          :style="{ 'transition-delay': idx / 4.2 + 's' }"
-          data-aos-duration="500"
-          data-aos-easing="ease-in-out"
-          data-aos-mirror="true"
-          data-aos-once="true"
+          v-for="(skill, idx) in skillGroups"
+          :key="idx"
+          class="skill-card"
         >
-          <div class="bg-div"><i :class="skill.icon"></i></div>
-          <div class="title2 pt-2">{{ skill.title }}</div>
-          <hr
-            width="50%"
-            :class="{ pgray: !nightMode, 'bg-secondary': nightMode }"
+          <i
+            class="skill-icon"
+            :class="skill.icon"
           />
-          <span class="title3">{{ skill.info.join(", ") }}</span>
+          <h3 class="skill-title">
+            {{ skill.title }}
+          </h3>
+          <span class="skill-tags">
+            <span
+              v-for="tag in skill.info"
+              :key="tag"
+              class="skill-tag"
+            >{{ tag }}</span>
+          </span>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
-<script>
-import info from "../../info";
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import type { SkillGroup } from '../types/info'
 
-export default {
-  name: "Skills",
-  props: {
-    nightMode: {
-      type: Boolean,
-    },
-  },
-  data() {
-    return {
-      skills: info.skills,
-    };
-  },
-};
+const i18n = useI18n()
+
+// vue-i18n 11 no considera arrays como mensajes válidos, así que los grupos
+// de habilidades se leen directamente de los mensajes del locale actual.
+const skillGroups = computed<SkillGroup[]>(() => {
+  const current = i18n.getLocaleMessage(i18n.locale.value) as Record<string, unknown>
+  const fallback = i18n.getLocaleMessage('en') as Record<string, unknown>
+  const groups = current.skills_array ?? fallback.skills_array
+  return Array.isArray(groups) ? (groups as SkillGroup[]) : []
+})
 </script>
-
-<style scoped>
-.title {
-  font-size: 30px;
-  font-weight: 500;
-}
-.title1 {
-  font-size: 24px;
-  font-weight: 400;
-}
-
-.title2 {
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.title3 {
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.fa {
-  color: #8585ad;
-  font-size: 40px;
-  transition: all 0.5s;
-}
-
-.fas {
-  color: #8585ad;
-  font-size: 40px;
-  /* font-weight: bold; */
-  transition: all 0.5s;
-}
-</style>
