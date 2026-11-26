@@ -8,6 +8,11 @@
   "skills": "Habilidades",
   "projects": "Proyectos",
   "contact": "Contacto",
+  "contact_name": "Nombre",
+  "contact_email": "Email",
+  "contact_message": "Mensaje",
+  "contact_send": "Enviar",
+  "sending": "Enviando...",
   "study": "Educación",
   "education": [
     {

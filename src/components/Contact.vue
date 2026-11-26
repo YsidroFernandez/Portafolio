@@ -5,7 +5,7 @@
   >
     <div class="container">
       <h2 class="title">
-        Contact
+        {{ t('contact') }}
       </h2>
       <hr class="title-rule">
       <form
@@ -17,13 +17,13 @@
           <label
             class="contact-label"
             for="contact-name"
-          >Name</label>
+          >{{ t('contact_name') }}</label>
           <input
             id="contact-name"
             v-model="form.name"
             type="text"
             maxlength="100"
-            placeholder="Your name"
+            placeholder=""
             required
             :class="{ 'contact-input--invalid': !!errors.name }"
             @input="clearError('name')"
@@ -39,12 +39,12 @@
           <label
             class="contact-label"
             for="contact-email"
-          >Email</label>
+          >{{ t('contact_email') }}</label>
           <input
             id="contact-email"
             v-model="form.email"
             type="email"
-            placeholder="your.email@example.com"
+            placeholder=""
             required
             :class="{ 'contact-input--invalid': !!errors.email }"
             @input="clearError('email')"
@@ -60,13 +60,13 @@
           <label
             class="contact-label"
             for="contact-message"
-          >Message</label>
+          >{{ t('contact_message') }}</label>
           <textarea
             id="contact-message"
             v-model="form.message"
             rows="5"
             maxlength="2000"
-            placeholder="Tell me about your project..."
+            placeholder=""
             required
             :class="{ 'contact-input--invalid': !!errors.message }"
             @input="clearError('message')"
@@ -83,7 +83,7 @@
           class="contact-submit"
           :disabled="submitting"
         >
-          {{ submitting ? 'Sending…' : 'Send message' }}
+          {{ submitting ? t('sending') : t('contact_send') }}
         </button>
       </form>
     </div>
@@ -102,6 +102,9 @@ import { reactive, ref } from 'vue'
 import { isEmail, isLength } from 'validator'
 import { sendContactMessage } from '../services/contact'
 import Snackbar from './helpers/Snackbar.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 interface ContactForm {
   name: string
