@@ -26,7 +26,6 @@ import { useI18n } from 'vue-i18n'
 import info from '../info'
 import Timeline from './helpers/Timeline.vue'
 import type { TimelineData } from '../types/info'
-
 const { t } = useI18n()
 
 const education: TimelineData = { title: 'study', data: info.education }
