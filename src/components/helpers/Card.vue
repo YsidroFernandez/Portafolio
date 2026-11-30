@@ -26,7 +26,7 @@
             type="button"
             @click="emit('show', portfolio)"
           >
-            Read more
+            {{ t('read_more') }}
           </button>
           <button
             v-if="portfolio.visit"
@@ -34,7 +34,7 @@
             type="button"
             @click="open(portfolio.visit)"
           >
-            Visit website
+            {{ t('visit_website') }}
           </button>
         </div>
       </div>
@@ -43,10 +43,15 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import type { PortfolioEntry } from '../../types/info'
 
-defineProps<{ portfolio: PortfolioEntry; nightMode: boolean }>()
+const { t } = useI18n()
+
+const props = defineProps<{ portfolio: PortfolioEntry; nightMode: boolean }>()
 const emit = defineEmits<{ show: [portfolio: PortfolioEntry] }>()
+
+// console.log(props.portfolio)
 
 function open(url: string) {
   window.open(url, '_blank')

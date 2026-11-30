@@ -5,7 +5,7 @@
   >
     <div class="container">
       <h2 class="title">
-        {{ i18n.t('projects') }}
+        {{ t('projects') }}
       </h2>
       <hr class="title-rule">
       <div class="row">
@@ -46,29 +46,53 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import info from '../info'
 import Card from './helpers/Card.vue'
 import Modal from './helpers/Modal.vue'
-import type { PortfolioEntry } from '../types/info'
+import type { PortfolioEntry, PortfolioPicture, PortfolioPlaceholder } from '../types/info'
 
 const { nightMode } = defineProps<{ nightMode: boolean }>()
-const i18n = useI18n()
+const { t, tm, locale } = useI18n()
 
 const pageSize = 3
 const page = ref(1)
 
-// vue-i18n 11 no considera arrays como mensajes válidos, así que los datos
-// reales del Portfolio se leen directamente de los mensajes del locale
-// actual (info.js referencia `portfolio[N]` en los archivos lang/*.json).
+// Los datos de los proyectos provienen de `info.js`. Cada entrada guarda claves
+// de i18n (p. ej. `portfolio[0].name`); se resuelven en el idioma activo
+// (es/en) mediante vue-i18n. Las imágenes no son traducibles y se toman tal cual.
+function asPictures(key: string): PortfolioPicture[] {
+  const value = tm(key)
+  return Array.isArray(value) ? (value as PortfolioPicture[]) : []
+}
+
+function asStringList(key: string): string[] {
+  const value = tm(key)
+  return Array.isArray(value) ? value.map((entry) => String(entry)) : []
+}
+
+function toPortfolioEntry(placeholder: PortfolioPlaceholder): PortfolioEntry {
+  return {
+    name: t(placeholder.name),
+    pictures: asPictures(placeholder.pictures),
+    technologies: asStringList(placeholder.technologies),
+    category: t(placeholder.category),
+    date: t(placeholder.date),
+    github: t(placeholder.github),
+    visit: t(placeholder.visit),
+    description: t(placeholder.description),
+  }
+}
+
 const allItems = computed<PortfolioEntry[]>(() => {
-  const current = i18n.getLocaleMessage(i18n.locale.value) as Record<string, unknown>
-  const fallback = i18n.getLocaleMessage('en') as Record<string, unknown>
-  const data = current.portfolio ?? fallback.portfolio
-  return Array.isArray(data) ? (data as PortfolioEntry[]) : []
+  // Depende explícitamente del idioma activo: al cambiar `locale`
+  // (es/en) se vuelven a resolver todas las traducciones de los proyectos.
+  void locale.value
+  return info.portfolio.map(toPortfolioEntry)
 })
 
 const visibleItems = computed(() => allItems.value.slice(0, page.value * pageSize))
 const isComplete = computed(() => page.value * pageSize >= allItems.value.length)
-const buttonLabel = computed(() => (isComplete.value ? 'Show less' : 'Show more'))
+const buttonLabel = computed(() => (isComplete.value ? t('show_less') : t('show_more')))
 
 function showMore() {
   if (isComplete.value) {

@@ -14,6 +14,10 @@
   "contact_send": "Enviar",
   "sending": "Enviando...",
   "study": "Educación",
+  "read_more": "Leer más",
+  "visit_website": "Visitar sitio web",
+  "show_more": "Mostrar más",
+  "show_less": "Mostrar menos",
   "education": [
     {
       "name": "Universidad Centroccidental Lisandro Alvarado UCLA",
@@ -226,13 +230,13 @@
       "name": "Despachos",
       "pictures": [
         {
-          "img": "./src/assets/portfolio/baika/1.jpeg"
+          "img": "/portfolio/baika/1.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/baika/2.jpeg"
+          "img": "/portfolio/baika/2.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/baika/3.jpeg"
+          "img": "/portfolio/baika/3.jpeg"
         }
       ],
       "technologies": [
@@ -250,13 +254,10 @@
       "name": "Agrolabores V2",
       "pictures": [
         {
-          "img": "./src/assets/portfolio/agrolabores/1.jpeg"
+          "img": "/portfolio/agrolabores/1.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/agrolabores/2.jpeg"
-        },
-        {
-          "img": "./src/assets/portfolio/agrolabores/3.jpeg"
+          "img": "/portfolio/agrolabores/2.jpeg"
         }
       ],
       "technologies": [
@@ -277,13 +278,13 @@
       "name": "Íntima Hogar",
       "pictures": [
         {
-          "img": "./src/assets/portfolio/IntimaApp/1.png"
+          "img": "/portfolio/IntimaApp/1.png"
         },
         {
-          "img": "./src/assets/portfolio/IntimaApp/2.png"
+          "img": "/portfolio/IntimaApp/2.png"
         },
         {
-          "img": "./src/assets/portfolio/IntimaApp/3.png"
+          "img": "/portfolio/IntimaApp/3.png"
         }
       ],
       "technologies": [
@@ -301,7 +302,7 @@
       "name": "Sofía",
       "pictures": [
         {
-          "img": "./src/assets/portfolio/sofia/1.jpeg"
+          "img": "/portfolio/sofia/1.jpeg"
         }
       ],
       "technologies": [
@@ -319,19 +320,19 @@
       "name": "Automundo",
       "pictures": [
         {
-          "img": "./src/assets/portfolio/automundo/1.jpeg"
+          "img": "/portfolio/automundo/1.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/automundo/2.jpeg"
+          "img": "/portfolio/automundo/2.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/automundo/3.jpeg"
+          "img": "/portfolio/automundo/3.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/automundo/4.jpeg"
+          "img": "/portfolio/automundo/4.jpeg"
         },
         {
-          "img": "./src/assets/portfolio/automundo/5.jpeg"
+          "img": "/portfolio/automundo/5.jpeg"
         }
       ],
       "technologies": [
