@@ -51,8 +51,6 @@ const { t } = useI18n()
 const props = defineProps<{ portfolio: PortfolioEntry; nightMode: boolean }>()
 const emit = defineEmits<{ show: [portfolio: PortfolioEntry] }>()
 
-// console.log(props.portfolio)
-
 function open(url: string) {
   window.open(url, '_blank')
 }
